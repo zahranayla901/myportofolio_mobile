@@ -1,4 +1,5 @@
 # myportofolio_mobile
+[![CI](https://github.com/zahranayla901/myportofolio_mobile/actions/workflows/main.yaml/badge.svg)](https://github.com/zahranayla901/myportofolio_mobile/actions/workflows/main.yaml)
 
 A new Flutter project.
 
@@ -56,3 +57,35 @@ GlobalKey<FormState> digunakan untuk mengakses kondisi formulir, validator beris
 AI Disclosure: Pengerjaan tugas 7 menggunakan bantuan AI berupa ChatGPT. Penggunaan AI dipakai dalam membantu memperjelas pemahaman untuk menjawab pertanyaan refleksi. 
 
 Link Prompt: https://chatgpt.com/share/6b046807-80c0-83ec-8668-fae1605cd640 
+
+### Tugas 9
+
+1. *Mengapa kita menggunakan @JsonSerializable(fieldRename: FieldRename.snake) dan @JsonKey(includeToJson: false) alih-alih mengirim objek Map<String, dynamic> mentah langsung dari widget? Jelaskan satu bug yang dicegah atau dapat dicegah oleh pendekatan ini pada model bagianmu.* 
+    @JsonSerializable(fieldRename: FieldRename.snake) digunakan untuk menyesuaikan nama atribut dari Dart ke format API secara otomatis, misalnya startedAt menjadi started_at. Sementara itu, @JsonKey(includeToJson: false) digunakan agar atribut tertentu, seperti id dan starCount, tidak ikut dikirim karena nilainya diatur oleh server. Dengan model, penulisan data menjadi lebih terstruktur dan mengurangi kesalahan penamaan atribut. Contohnya, widget tidak sengaja mengirim star_count yang seharusnya dihitung oleh server sehingga data menjadi tidak konsisten.
+
+2. *Mengapa Future yang diteruskan ke FutureBuilder harus diinisialisasi di dalam initState() alih-alih langsung di dalam build(), dan mengapa ApiClient sebaiknya melempar ApiException daripada mengembalikan null pada respons HTTP non-2xx?* 
+    Future diinisialisasi di dalam initState() agar request API hanya dijalankan sekali ketika halaman pertama kali dibuka. Jika dibuat di dalam build(), request bisa dikirim berulang kali setiap kali tampilan diperbarui. Sementara itu, ApiClient menggunakan ApiException agar kesalahan dari server dapat diketahui berdasarkan status kodenya. Contohnya, error 401 menunjukkan pengguna belum login, sedangkan error 403 menunjukkan pengguna tidak memiliki izin.
+
+3. *Bandingkan SessionAuthentication milik Django (dari Tutorial 04/07) dengan TokenAuthentication milik DRF (dari Tutorial 10). Mengapa myportfolio_mobile menggunakan TokenAuthentication sementara SessionAuthentication tetap diaktifkan pada backend Django?*
+    SessionAuthentication menggunakan session dan cookie sehingga lebih cocok untuk aplikasi web Django. Sementara itu, TokenAuthentication menggunakan token yang dikirim melalui header setiap kali aplikasi melakukan request ke API. myportfolio_mobile menggunakan TokenAuthentication karena aplikasi mobile tidak bergantung pada cookie browser seperti aplikasi web. Meskipun demikian, SessionAuthentication tetap diaktifkan agar fitur web Django yang menggunakan session tetap dapat berjalan.
+
+4. *Jelaskan peran job build (very_good_workflows) dan build_apk dalam pipeline .github/workflows/main.yaml milikmu (termasuk pemeriksaan apa saja yang dijalankan very_good_workflows di balik layar). Mengapa berkas *.g.dart dimasukkan ke .gitignore meskipun CI membutuhkannya untuk menganalisis dan membangun aplikasi?* 
+    Job build digunakan untuk memeriksa kualitas kode sebelum aplikasi dibangun. Pemeriksaan yang dilakukan meliputi format kode, analisis kode menggunakan flutter analyze, dan menjalankan unit test beserta coverage. Sementara itu, job build_apk dijalankan setelah job build berhasil untuk membuat APK versi release dan menyimpannya sebagai artefak. Berkas *.g.dart dimasukkan ke .gitignore karena merupakan berkas hasil generate dari model. CI dapat membuatnya kembali menggunakan build_runner, sehingga kita tidak perlu menyimpan berkas tersebut di repository.
+
+AI Disclosure: Pengerjaan tugas 9 menggunakan bantuan AI berupa ChatGPT. Penggunaan paling banyak untuk verifikasi pemenuhan permintaan tugas terkhususnya backend.
+
+Log prompting: https://chatgpt.com/share/6b0d8d87-5440-83ec-86b7-e27f50c1a7a5
+
+## Setup
+
+1. Install Flutter stable, lalu jalankan `flutter pub get`.
+2. Generate kode JSON: `dart run build_runner build --delete-conflicting-outputs`.
+3. Jalankan backend Django lokal: `python manage.py runserver`.
+4. Jalankan aplikasi:
+   - Chrome: `flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8000`
+   - Emulator Android: `flutter run` (default `http://10.0.2.2:8000`)
+   - Backend yang sudah di-deploy: `flutter run --dart-define=API_BASE_URL=https://zahra-nayla51-myportofolio.pws.cs.ui.ac.id`
+
+Backend yang sudah di-deploy: https://zahra-nayla51-myportofolio.pws.cs.ui.ac.id
+
+Endpoint yang dipakai: `GET /api/v1/projects/`, `GET /api/v1/experiences/` (publik), `POST /api/v1/projects/`, `POST /api/v1/experiences/` (token, hanya pemilik), `POST /api/v1/auth/token/`, `POST /api/v1/auth/logout/`.
