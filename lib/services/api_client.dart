@@ -79,7 +79,7 @@ class ApiClient {
     _ensureSuccess(response);
   }
 
-    Future<List<Experience>> getExperiences() async {
+  Future<List<Experience>> getExperiences() async {
     final response = await _client.get(
       _uri('/api/v1/experiences/'),
       headers: const {'Accept': 'application/json'},

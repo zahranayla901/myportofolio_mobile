@@ -44,10 +44,7 @@ class ExperienceDetailScreen extends StatelessWidget {
             ],
             Text(
               experience.title,
-              style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
             Text('ID: ${experience.id ?? '-'}'),

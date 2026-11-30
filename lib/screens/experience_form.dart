@@ -150,7 +150,9 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
       } else if (error.statusCode == 403) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Hanya pemilik portofolio yang dapat menambah pengalaman.'),
+            content: Text(
+              'Hanya pemilik portofolio yang dapat menambah pengalaman.',
+            ),
           ),
         );
       } else if (error.statusCode == 400) {
@@ -195,9 +197,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
           labelText: label,
           hintText: hint,
           alignLabelWithHint: maxLines > 1,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(5.0),
-          ),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(5.0)),
         ),
         onChanged: onChanged,
         validator: validator,
@@ -222,9 +222,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
           labelText: label,
           hintText: hint,
           suffixIcon: const Icon(Icons.calendar_today),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(5.0),
-          ),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(5.0)),
         ),
         validator: validator,
       ),
@@ -253,12 +251,8 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                 label: 'Posisi / Jabatan',
                 hint: 'Backend Developer',
                 onChanged: (value) => _position = value,
-                validator: (value) => _validateText(
-                  value,
-                  label: 'Posisi',
-                  min: 3,
-                  max: 60,
-                ),
+                validator: (value) =>
+                    _validateText(value, label: 'Posisi', min: 3, max: 60),
               ),
               _textField(
                 label: 'Nama Perusahaan',
@@ -324,12 +318,8 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                 hint: 'Deskripsi Pekerjaan',
                 maxLines: 5,
                 onChanged: (value) => _description = value,
-                validator: (value) => _validateText(
-                  value,
-                  label: 'Deskripsi',
-                  min: 20,
-                  max: 300,
-                ),
+                validator: (value) =>
+                    _validateText(value, label: 'Deskripsi', min: 20, max: 300),
               ),
               Align(
                 alignment: Alignment.center,

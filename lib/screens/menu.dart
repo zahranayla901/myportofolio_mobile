@@ -145,7 +145,7 @@ class ItemCard extends StatelessWidget {
 
   const ItemCard(this.item, {super.key});
 
-    Future<void> _onTap(BuildContext context) async {
+  Future<void> _onTap(BuildContext context) async {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
