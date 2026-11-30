@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/screens/experience_form.dart';
 import 'package:myportofolio_mobile/screens/project_form.dart';
 import 'package:myportofolio_mobile/screens/project_list_screen.dart';
+import 'package:myportofolio_mobile/screens/experience_list_screen.dart';
 import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:myportofolio_mobile/widgets/auth_guard.dart';
 import 'package:myportofolio_mobile/widgets/left_drawer.dart';
@@ -17,6 +18,7 @@ class ItemHomepage {
 
 const List<ItemHomepage> items = [
   ItemHomepage("Load Project", Icons.folder, Color(0xFFF7CAC9)),
+  ItemHomepage("Load Experience", Icons.list_alt, Color(0xFFFFDAC1)),
   ItemHomepage("Add Project", Icons.add_circle, Color(0xFF9DC3E8)),
   ItemHomepage("Add Experience", Icons.work, Color(0xFFB5EAD7)),
   ItemHomepage("Logout", Icons.logout, Colors.red),
@@ -143,7 +145,7 @@ class ItemCard extends StatelessWidget {
 
   const ItemCard(this.item, {super.key});
 
-  Future<void> _onTap(BuildContext context) async {
+    Future<void> _onTap(BuildContext context) async {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
@@ -154,6 +156,11 @@ class ItemCard extends StatelessWidget {
       Navigator.push(
         context,
         MaterialPageRoute(builder: (_) => const ProjectListScreen()),
+      );
+    } else if (item.name == 'Load Experience') {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const ExperienceListScreen()),
       );
     } else if (item.name == 'Add Project') {
       await _openGuarded(context, const ProjectFormPage());
